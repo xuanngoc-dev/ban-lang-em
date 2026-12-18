@@ -1,0 +1,3 @@
+# Thêm dependency Python tại đây, ví dụ:
+# fastapi
+# uvicorn
