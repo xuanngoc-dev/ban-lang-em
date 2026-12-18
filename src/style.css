@@ -1,0 +1,227 @@
+:root {
+  --font-brand: 'Fraunces', Georgia, serif;
+  --font-ui: 'Be Vietnam Pro', sans-serif;
+
+  --brand: #1a5c45;
+  --brand-soft: #2a9d6e;
+  --accent: #c45c26;
+
+  --bg-app: #e8efe9;
+  --text: #14231c;
+  --text-muted: #5a6f64;
+  --surface: rgba(255, 255, 255, 0.58);
+  --surface-strong: rgba(255, 255, 255, 0.72);
+  --border: rgba(255, 255, 255, 0.42);
+  --border-soft: rgba(26, 92, 69, 0.12);
+  --shadow:
+    0 10px 40px rgba(20, 35, 28, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.55) inset;
+  --input-bg: rgba(255, 255, 255, 0.45);
+  --hover: rgba(26, 92, 69, 0.08);
+  --active: rgba(26, 92, 69, 0.14);
+  --danger: #c0392b;
+  --overlay: rgba(20, 35, 28, 0.28);
+  --map-control: rgba(255, 255, 255, 0.72);
+  --glass-blur: 22px;
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-liquid-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 0.22s;
+  --duration-med: 0.34s;
+  --duration-slow: 0.44s;
+}
+
+[data-theme='dark'] {
+  --brand: #3dba8a;
+  --brand-soft: #2a9d6e;
+  --accent: #e8913a;
+
+  --bg-app: #0f1613;
+  --text: #e8f0eb;
+  --text-muted: #8fa398;
+  --surface: rgba(22, 32, 28, 0.62);
+  --surface-strong: rgba(28, 40, 35, 0.78);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-soft: rgba(61, 186, 138, 0.16);
+  --shadow:
+    0 16px 48px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --hover: rgba(61, 186, 138, 0.1);
+  --active: rgba(61, 186, 138, 0.18);
+  --danger: #ef6b5e;
+  --overlay: rgba(0, 0, 0, 0.48);
+  --map-control: rgba(22, 32, 28, 0.78);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.maplibregl-ctrl-group {
+  background: var(--map-control) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: transparent !important;
+}
+
+.maplibregl-ctrl button .maplibregl-ctrl-icon {
+  filter: none;
+}
+
+[data-theme='dark'] .maplibregl-ctrl button .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(1.2);
+}
+
+.maplibregl-popup-content {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.maplibregl-popup-tip {
+  display: none;
+}
+
+.maplibregl-popup-close-button {
+  color: var(--text-muted);
+  font-size: 18px;
+  right: 8px;
+  top: 4px;
+}
+
+/* Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-soft);
+  border-radius: 999px;
+}
+
+/* Liquid glass surface */
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Overlay: modal backdrop */
+.liquid-overlay-enter-active,
+.liquid-overlay-leave-active {
+  transition: opacity var(--duration-med) var(--ease-liquid);
+}
+
+.liquid-overlay-enter-active .liquid-panel,
+.liquid-overlay-leave-active .liquid-panel {
+  transition:
+    transform var(--duration-slow) var(--ease-liquid),
+    opacity var(--duration-med) var(--ease-liquid);
+}
+
+.liquid-overlay-enter-from,
+.liquid-overlay-leave-to {
+  opacity: 0;
+}
+
+.liquid-overlay-enter-from .liquid-panel,
+.liquid-overlay-leave-to .liquid-panel {
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+}
+
+/* Sheet / detail card */
+.liquid-sheet-enter-active,
+.liquid-sheet-leave-active {
+  transition:
+    opacity var(--duration-med) var(--ease-liquid),
+    transform var(--duration-slow) var(--ease-liquid);
+}
+
+.liquid-sheet-enter-from,
+.liquid-sheet-leave-to {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+}
+
+/* Floating chips / hints / toasts */
+.liquid-float-enter-active,
+.liquid-float-leave-active {
+  transition:
+    opacity var(--duration-med) var(--ease-liquid),
+    transform var(--duration-med) var(--ease-liquid);
+}
+
+.liquid-float-enter-from,
+.liquid-float-leave-to {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+}
+
+/* Reveal blocks inside forms */
+.liquid-reveal-enter-active,
+.liquid-reveal-leave-active {
+  transition:
+    opacity var(--duration-med) var(--ease-liquid),
+    transform var(--duration-med) var(--ease-liquid);
+  transform-origin: top center;
+}
+
+.liquid-reveal-enter-from,
+.liquid-reveal-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-overlay-enter-active,
+  .liquid-overlay-leave-active,
+  .liquid-overlay-enter-active .liquid-panel,
+  .liquid-overlay-leave-active .liquid-panel,
+  .liquid-sheet-enter-active,
+  .liquid-sheet-leave-active,
+  .liquid-float-enter-active,
+  .liquid-float-leave-active,
+  .liquid-reveal-enter-active,
+  .liquid-reveal-leave-active {
+    transition-duration: 0.01ms !important;
+  }
+}
